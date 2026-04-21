@@ -28,6 +28,14 @@ public class VehiculoCombustible: Vehiculo
 
     public override double CalcularConsumo(double kilometros)
     {
-        return kilometros * kilometrosPorLitro;
+        double total = kilometros / kilometrosPorLitro;
+        int anioActual = 2026;
+
+        if ((anioActual - GetAnio()) > 5)
+        {
+            total = total + (kilometros / 15) * litrosExtra;
+        }
+
+        return total;
     }
 }
